@@ -1,0 +1,591 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Mi primera página web</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+      body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+
+      :root {
+        --bg: #eef1f6;
+        --bg-soft: #e2e8f2;
+        --card: #ffffff;
+        --card-border: #d9e0ec;
+        --ink: #16213a;
+        --muted: #5b6b87;
+        --accent: #0e7490;
+        --accent-strong: #155e75;
+        --accent-soft: #e0f2f7;
+        --chip: #eef2f7;
+        --code-bg: #0f2233;
+        --code-ink: #d6f0f7;
+        --gold: #b45309;
+        --gold-soft: #fef3c7;
+        --shadow: 0 10px 30px rgba(22, 33, 58, 0.08);
+        --radius: 20px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0b1220;
+          --bg-soft: #111a2e;
+          --card: #141f36;
+          --card-border: #24304d;
+          --ink: #eef2f9;
+          --muted: #9fb0cc;
+          --accent: #38bdf8;
+          --accent-strong: #7dd3fc;
+          --accent-soft: #0c2a3d;
+          --chip: #1c2a47;
+          --code-bg: #081826;
+          --code-ink: #bae6fd;
+          --gold: #fbbf24;
+          --gold-soft: #2b2110;
+          --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+        }
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+      }
+      a { color: var(--accent-strong); }
+
+      .wrap {
+        max-width: 880px;
+        margin: 0 auto;
+        padding: 28px 18px 48px;
+      }
+
+      /* ---------- Hero ---------- */
+      .hero {
+        background: var(--card);
+        border: 1px solid var(--card-border);
+        border-radius: 28px;
+        box-shadow: var(--shadow);
+        padding: 36px 28px 30px;
+        text-align: center;
+        overflow: hidden;
+        position: relative;
+      }
+      .hero::before {
+        content: "";
+        position: absolute;
+        inset: 0 0 auto 0;
+        height: 6px;
+        background: linear-gradient(90deg, var(--accent), #2dd4bf, var(--gold));
+      }
+      .avatar {
+        width: 84px;
+        height: 84px;
+        margin: 6px auto 16px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        font-size: 2rem;
+        font-weight: 800;
+        color: #fff;
+        background: linear-gradient(135deg, var(--accent), #0d9488);
+        box-shadow: 0 8px 20px rgba(14, 116, 144, 0.35);
+        letter-spacing: -0.02em;
+      }
+      .tag {
+        display: inline-block;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.78rem;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        color: var(--accent-strong);
+        background: var(--accent-soft);
+        padding: 6px 12px;
+        border-radius: 999px;
+        margin-bottom: 14px;
+      }
+      h1 {
+        margin: 0 0 10px;
+        font-size: clamp(1.9rem, 6vw, 2.9rem);
+        line-height: 1.1;
+        letter-spacing: -0.03em;
+        font-weight: 800;
+      }
+      .hero p {
+        margin: 0 auto;
+        max-width: 540px;
+        color: var(--muted);
+        font-size: 1.05rem;
+      }
+      .hero-actions {
+        margin-top: 24px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        justify-content: center;
+      }
+      .btn {
+        appearance: none;
+        border: 0;
+        cursor: pointer;
+        font: inherit;
+        font-weight: 700;
+        font-size: 0.95rem;
+        padding: 10px 20px;
+        min-height: 44px;
+        border-radius: 999px;
+        transition: transform 0.15s ease, background 0.15s ease;
+      }
+      .btn:active { transform: scale(0.97); }
+      .btn-primary { background: var(--accent); color: #fff; }
+      .btn-primary:hover { background: var(--accent-strong); }
+      .btn-ghost {
+        background: transparent;
+        color: var(--ink);
+        border: 1.5px solid var(--card-border);
+      }
+      .btn-ghost:hover { border-color: var(--accent); color: var(--accent-strong); }
+      #saludo {
+        margin-top: 18px;
+        min-height: 1.6em;
+        font-weight: 600;
+        color: var(--accent-strong);
+      }
+
+      /* ---------- Sections ---------- */
+      section { margin-top: 22px; }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--card-border);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        padding: 24px 24px 22px;
+      }
+      h2 {
+        margin: 0 0 6px;
+        font-size: 1.3rem;
+        letter-spacing: -0.02em;
+        font-weight: 800;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      h2 .num {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: var(--accent-strong);
+        background: var(--accent-soft);
+        width: 30px;
+        height: 30px;
+        border-radius: 9px;
+        display: inline-grid;
+        place-items: center;
+        flex: none;
+      }
+      .card > p { margin: 0; color: var(--muted); }
+      .card > p + p { margin-top: 10px; }
+      .card > p strong { color: var(--ink); }
+
+      /* Skills */
+      .skills {
+        list-style: none;
+        margin: 16px 0 0;
+        padding: 0;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+      .skills li {
+        background: var(--bg-soft);
+        border-radius: 14px;
+        padding: 14px 16px;
+      }
+      .skills .name {
+        font-weight: 800;
+        font-size: 1rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+      }
+      .badge {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.68rem;
+        font-weight: 600;
+        color: var(--gold);
+        background: var(--gold-soft);
+        padding: 3px 8px;
+        border-radius: 999px;
+        white-space: nowrap;
+      }
+      .skills .desc { color: var(--muted); font-size: 0.9rem; margin-top: 2px; }
+      .bar {
+        height: 7px;
+        border-radius: 999px;
+        background: var(--card-border);
+        margin-top: 10px;
+        overflow: hidden;
+      }
+      .bar i {
+        display: block;
+        height: 100%;
+        border-radius: 999px;
+        background: linear-gradient(90deg, var(--accent), #2dd4bf);
+      }
+
+      /* Hobbies */
+      .chips {
+        list-style: none;
+        margin: 14px 0 0;
+        padding: 0;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .chips li {
+        background: var(--chip);
+        border: 1px solid var(--card-border);
+        padding: 8px 14px;
+        border-radius: 999px;
+        font-weight: 600;
+        font-size: 0.92rem;
+      }
+
+      /* Goals */
+      .goals {
+        list-style: none;
+        margin: 14px 0 0;
+        padding: 0;
+        display: grid;
+        gap: 10px;
+      }
+      .goals li {
+        display: flex;
+        gap: 12px;
+        align-items: flex-start;
+        background: var(--bg-soft);
+        border-radius: 12px;
+        padding: 12px 14px;
+        font-weight: 600;
+      }
+      .goals .box {
+        width: 22px;
+        height: 22px;
+        flex: none;
+        margin-top: 2px;
+        border-radius: 7px;
+        border: 2px solid var(--accent);
+        display: grid;
+        place-items: center;
+        color: #fff;
+        font-size: 0.8rem;
+        line-height: 1;
+      }
+      .goals li.done .box { background: var(--accent); }
+      .goals li.done span { color: var(--muted); text-decoration: line-through; text-decoration-thickness: 1.5px; }
+
+      /* Git commands */
+      .cmds { display: grid; gap: 10px; margin-top: 16px; }
+      .cmd {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        background: var(--code-bg);
+        border-radius: 12px;
+        padding: 8px 8px 8px 16px;
+      }
+      .cmd code {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.88rem;
+        color: var(--code-ink);
+        flex: 1;
+        min-width: 0;
+        overflow-wrap: anywhere;
+      }
+      .cmd .what {
+        display: block;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-size: 0.78rem;
+        color: #8fb8c9;
+        margin-top: 1px;
+      }
+      .copy-btn {
+        flex: none;
+        appearance: none;
+        border: 0;
+        cursor: pointer;
+        font: inherit;
+        font-weight: 700;
+        font-size: 0.8rem;
+        min-height: 38px;
+        padding: 8px 14px;
+        border-radius: 9px;
+        background: rgba(255, 255, 255, 0.12);
+        color: #fff;
+        transition: background 0.15s ease;
+      }
+      .copy-btn:hover { background: rgba(255, 255, 255, 0.22); }
+      .copy-btn.copied { background: #0d9488; }
+
+      /* Like */
+      .like-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        flex-wrap: wrap;
+      }
+      .like-row p { margin: 0; color: var(--muted); max-width: 480px; }
+      .like-btn {
+        appearance: none;
+        border: 1.5px solid var(--card-border);
+        background: var(--bg-soft);
+        color: var(--ink);
+        cursor: pointer;
+        font: inherit;
+        font-weight: 700;
+        min-height: 44px;
+        padding: 10px 18px;
+        border-radius: 999px;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        transition: transform 0.12s ease, border-color 0.15s ease;
+      }
+      .like-btn:active { transform: scale(0.95); }
+      .like-btn.liked { border-color: #e11d48; color: #e11d48; }
+      .like-btn .heart { font-size: 1.1rem; line-height: 1; }
+
+      footer {
+        text-align: center;
+        color: var(--muted);
+        font-size: 0.88rem;
+        margin-top: 28px;
+        padding: 0 10px;
+      }
+      footer .mono { font-family: "JetBrains Mono", monospace; font-size: 0.8rem; }
+
+      @media (max-width: 560px) {
+        .wrap { padding: 16px 12px 40px; }
+        .hero { padding: 28px 18px 24px; border-radius: 22px; }
+        .card { padding: 20px 16px 18px; }
+        .skills { grid-template-columns: 1fr; }
+        .cmd { padding-left: 12px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        .btn, .like-btn, .copy-btn { transition: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+
+      <!-- Portada -->
+      <header class="hero">
+        <div class="avatar" aria-hidden="true">FR</div>
+        <span class="tag">&lt;hola_mundo /&gt;</span>
+        <h1>¡Hola! Soy Frank Reyes 👋</h1>
+        <p>Esta es mi primera página web. La hice para practicar HTML, CSS y JavaScript, y para dar mis primeros pasos con Git y GitHub.</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" id="btnSaludo" type="button">Salúdame</button>
+          <a class="btn btn-ghost" href="#git" style="text-decoration:none; display:inline-flex; align-items:center;">Ver comandos de Git</a>
+        </div>
+        <p id="saludo" role="status" aria-live="polite"></p>
+      </header>
+
+      <!-- Sobre mí -->
+      <section>
+        <div class="card">
+          <h2><span class="num">01</span> Sobre mí</h2>
+          <p>Soy estudiante y estoy empezando en el mundo de la programación web. Me gusta aprender creando cosas: esta página es mi primer proyecto y el punto de partida para practicar el <strong>control de versiones</strong>.</p>
+          <p>La idea es sencilla: escribir código, guardar cada avance con un <strong>commit</strong> y subirlo a mi repositorio en <strong>GitHub</strong> para tenerlo siempre respaldado.</p>
+        </div>
+      </section>
+
+      <!-- Lo que estoy aprendiendo -->
+      <section>
+        <div class="card">
+          <h2><span class="num">02</span> Lo que estoy aprendiendo</h2>
+          <p>Estas son las tecnologías de esta práctica. Las barras muestran cómo voy avanzando en cada una:</p>
+          <ul class="skills">
+            <li>
+              <div class="name">HTML <span class="badge">base</span></div>
+              <div class="desc">La estructura de la página: títulos, párrafos, listas y enlaces.</div>
+              <div class="bar" role="img" aria-label="HTML: nivel inicial avanzando"><i style="width:55%"></i></div>
+            </li>
+            <li>
+              <div class="name">CSS <span class="badge">base</span></div>
+              <div class="desc">Los estilos: colores, espacios, bordes y diseño adaptable al móvil.</div>
+              <div class="bar" role="img" aria-label="CSS: nivel inicial"><i style="width:40%"></i></div>
+            </li>
+            <li>
+              <div class="name">JavaScript <span class="badge">base</span></div>
+              <div class="desc">La interactividad: botones que responden cuando haces clic.</div>
+              <div class="bar" role="img" aria-label="JavaScript: primeros pasos"><i style="width:25%"></i></div>
+            </li>
+            <li>
+              <div class="name">Git y GitHub <span class="badge">práctica 1</span></div>
+              <div class="desc">Guardar versiones con commits y publicar el código en un repositorio.</div>
+              <div class="bar" role="img" aria-label="Git y GitHub: empezando la práctica"><i style="width:20%"></i></div>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Pasatiempos -->
+      <section>
+        <div class="card">
+          <h2><span class="num">03</span> Mis pasatiempos</h2>
+          <p>Cuando no estoy frente a la computadora, esto es lo que más disfruto:</p>
+          <ul class="chips">
+            <li>🎵 Música</li>
+            <li>⚽ Fútbol</li>
+            <li>📱 Tecnología</li>
+            <li>🎙️ Grabar audio</li>
+            <li>📚 Aprender cosas nuevas</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Metas -->
+      <section>
+        <div class="card">
+          <h2><span class="num">04</span> Mis metas con esta práctica</h2>
+          <ul class="goals">
+            <li class="done"><span class="box">✓</span><span>Crear mi primera página HTML</span></li>
+            <li><span class="box"></span><span>Crear mi cuenta en GitHub</span></li>
+            <li><span class="box"></span><span>Configurar Git con mi nombre y correo</span></li>
+            <li><span class="box"></span><span>Hacer mi primer commit</span></li>
+            <li><span class="box"></span><span>Subir la página a un repositorio con git push</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Comandos de Git -->
+      <section id="git">
+        <div class="card">
+          <h2><span class="num">05</span> Comandos de Git de la práctica</h2>
+          <p>Los comandos que uso para guardar y subir esta página. Toca <strong>Copiar</strong> y pégalos en tu terminal:</p>
+          <div class="cmds">
+            <div class="cmd">
+              <code>git init<span class="what">Inicia el repositorio en la carpeta del proyecto</span></code>
+              <button class="copy-btn" type="button" data-cmd="git init">Copiar</button>
+            </div>
+            <div class="cmd">
+              <code>git add .<span class="what">Prepara todos los archivos para el commit</span></code>
+              <button class="copy-btn" type="button" data-cmd="git add .">Copiar</button>
+            </div>
+            <div class="cmd">
+              <code>git commit -m "Mi primera página web"<span class="what">Guarda la primera versión del proyecto</span></code>
+              <button class="copy-btn" type="button" data-cmd='git commit -m "Mi primera página web"'>Copiar</button>
+            </div>
+            <div class="cmd">
+              <code>git push -u origin main<span class="what">Sube el proyecto a GitHub</span></code>
+              <button class="copy-btn" type="button" data-cmd="git push -u origin main">Copiar</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Me gusta -->
+      <section>
+        <div class="card">
+          <div class="like-row">
+            <p>¿Te gustó mi primera página? Este botón funciona con JavaScript: pruébalo y mira cómo cambia el contador.</p>
+            <button class="like-btn" id="btnLike" type="button" aria-pressed="false">
+              <span class="heart" aria-hidden="true">♡</span>
+              <span>Me gusta</span>
+              <span id="likeCount">0</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        <p>Hecha por Frank Reyes con HTML, CSS y JavaScript.<br />
+        <span class="mono">Práctica 1 · Control de versiones con Git y GitHub</span></p>
+      </footer>
+
+    </main>
+
+    <script>
+      // Botón de saludo: rota mensajes en cada clic
+      (function () {
+        var mensajes = [
+          "¡Hola! Gracias por visitar mi página 😊",
+          "¡Qué bueno verte por aquí! Este botón funciona con JavaScript.",
+          "Cada clic es un paso más aprendiendo a programar 💪",
+          "¡Sigue así! La práctica hace al maestro.",
+          "Ya sabes usar un botón interactivo. ¡Vas bien! 🚀"
+        ];
+        var i = 0;
+        var btn = document.getElementById("btnSaludo");
+        var out = document.getElementById("saludo");
+        btn.addEventListener("click", function () {
+          out.textContent = mensajes[i % mensajes.length];
+          i++;
+        });
+      })();
+
+      // Botones de copiar comandos de Git
+      (function () {
+        var botones = document.querySelectorAll(".copy-btn");
+        botones.forEach(function (b) {
+          b.addEventListener("click", function () {
+            var texto = b.getAttribute("data-cmd");
+            function listo() {
+              var antes = b.textContent;
+              b.textContent = "¡Copiado!";
+              b.classList.add("copied");
+              setTimeout(function () {
+                b.textContent = antes;
+                b.classList.remove("copied");
+              }, 1600);
+            }
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(texto).then(listo).catch(function () { fallback(); });
+            } else {
+              fallback();
+            }
+            function fallback() {
+              var ta = document.createElement("textarea");
+              ta.value = texto;
+              ta.style.position = "fixed";
+              ta.style.opacity = "0";
+              document.body.appendChild(ta);
+              ta.select();
+              try { document.execCommand("copy"); listo(); } catch (e) {}
+              document.body.removeChild(ta);
+            }
+          });
+        });
+      })();
+
+      // Botón "Me gusta" con contador (solo durante esta visita)
+      (function () {
+        var btn = document.getElementById("btnLike");
+        var count = document.getElementById("likeCount");
+        var heart = btn.querySelector(".heart");
+        var n = 0;
+        btn.addEventListener("click", function () {
+          n++;
+          count.textContent = n;
+          btn.classList.add("liked");
+          btn.setAttribute("aria-pressed", "true");
+          heart.textContent = "♥";
+        });
+      })();
+    </script>
+  </body>
+</html>
